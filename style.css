@@ -1,0 +1,573 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ed83aa;
+    --dark-pink: #d9578a;
+    --light-pink: #fff0f5;
+    --white: #ffffff;
+    --text: #674252;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+    background: #fff7fa;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* الشاشات العامة */
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at 15% 20%, #ffe0eb 0, transparent 30%),
+        radial-gradient(circle at 85% 80%, #fbd9e7 0, transparent 30%),
+        linear-gradient(135deg, #fff7fa, #ffeaf2);
+}
+
+/* شاشة كلمة المرور */
+
+.login-card,
+.countdown-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 45px 30px;
+    border: 1px solid #ffffff;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 20px 60px rgba(190, 100, 135, 0.13);
+    text-align: center;
+}
+
+.login-heart,
+.countdown-heart {
+    font-size: 55px;
+    margin-bottom: 10px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.small-title {
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.login-card h1,
+.countdown-card h1 {
+    color: var(--dark-pink);
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.login-card > p:not(.small-title):not(.error-message),
+.countdown-card > p:not(.small-title) {
+    color: #987486;
+    margin-bottom: 22px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #f3c8d8;
+    border-radius: 15px;
+    outline: none;
+    text-align: center;
+    background: #fffafd;
+    margin-bottom: 15px;
+}
+
+.login-card input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #fce0eb;
+}
+
+.login-card button {
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    padding: 13px;
+    color: white;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ee8eb2, #d9578a);
+    transition: 0.25s;
+}
+
+.login-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #e9a0bd80;
+}
+
+.error-message {
+    color: #d43d68;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* العد التنازلي */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    direction: ltr;
+    margin: 25px 0;
+}
+
+.time-box {
+    padding: 15px 5px;
+    border-radius: 16px;
+    background: #fff0f5;
+}
+
+.time-box span {
+    display: block;
+    color: var(--dark-pink);
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.time-box small {
+    color: #987486;
+    font-size: 12px;
+}
+
+.countdown-note {
+    font-size: 14px;
+}
+
+/* الترحيب */
+
+.welcome-section {
+    min-height: 90vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+        radial-gradient(circle at 50% 40%, #ffffff 0, transparent 45%),
+        linear-gradient(135deg, #ffe8f0, #fff8fb);
+}
+
+.welcome-section h1 {
+    color: #e36f9d;
+    font-size: clamp(35px, 8vw, 75px);
+    font-weight: 900;
+    line-height: 1.3;
+    direction: ltr;
+}
+
+.welcome-section h2 {
+    color: #b94f7c;
+    font-size: clamp(28px, 6vw, 48px);
+    margin: 5px 0 18px;
+}
+
+.welcome-message {
+    max-width: 600px;
+    font-size: 18px;
+    color: #906477;
+}
+
+.welcome-decoration {
+    position: absolute;
+    font-size: 35px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.decoration-one {
+    top: 18%;
+    right: 15%;
+}
+
+.decoration-two {
+    bottom: 22%;
+    left: 13%;
+    animation-delay: 1s;
+}
+
+.decoration-three {
+    top: 25%;
+    left: 18%;
+    animation-delay: 2s;
+}
+
+.scroll-message {
+    margin-top: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #bd7291;
+    font-size: 14px;
+}
+
+.down-arrow {
+    font-size: 28px;
+    animation: arrowMove 1.2s infinite;
+}
+
+/* معرض الذكريات */
+
+.memories-section {
+    padding: 90px 15px 75px;
+    text-align: center;
+    background: linear-gradient(180deg, #fff7fa, #fff0f5);
+    overflow: hidden;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 10px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 5vw, 43px);
+    color: #d9578a;
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+    color: #987486;
+    line-height: 2;
+}
+
+/* مساحة القلب ثلاثي الأبعاد */
+
+.gallery-stage {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    height: 510px;
+    margin: 15px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    perspective-origin: 50% 45%;
+    touch-action: pan-y;
+}
+
+.gallery-glow {
+    position: absolute;
+    width: 420px;
+    height: 300px;
+    border-radius: 50%;
+    background: #f4a9c9;
+    opacity: 0.20;
+    filter: blur(75px);
+    pointer-events: none;
+}
+
+.heart-wheel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+}
+
+.heart-wheel.dragging {
+    cursor: grabbing;
+}
+
+.photo-mosaic {
+    --tile-width: 58px;
+    --tile-height: 48px;
+
+    display: grid;
+    grid-template-columns: repeat(13, var(--tile-width));
+    grid-template-rows: repeat(11, var(--tile-height));
+    gap: 2px;
+    transform-style: preserve-3d;
+    transform: rotateX(-7deg);
+    filter: drop-shadow(0 25px 22px rgba(177, 76, 119, 0.22));
+}
+
+.photo-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #f7c7d9;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+        0 2px 5px rgba(130, 55, 85, 0.12);
+    transform: translateZ(0);
+    transition: filter 0.2s, transform 0.2s;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.photo-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.photo-tile:hover {
+    z-index: 5;
+    filter: brightness(1.1);
+    transform: translateZ(12px) scale(1.08);
+}
+
+.loading-photos,
+.no-photos {
+    grid-column: 1 / -1;
+    align-self: center;
+    color: #b94f7c;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* أزرار تحريك القلب */
+
+.gallery-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-top: 5px;
+    color: #a66c84;
+    font-size: 14px;
+}
+
+.rotate-button {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(135deg, #ed91b4, #d9578a);
+    box-shadow: 0 5px 15px #d9578a35;
+    transition: 0.2s;
+}
+
+.rotate-button:hover {
+    transform: scale(1.1);
+}
+
+.gallery-hint {
+    color: #c1849e;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.photo-counter {
+    color: #b67891;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* نافذة الصورة المكبرة */
+
+.photo-modal {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    padding: 55px 20px 25px;
+    background: rgba(48, 22, 36, 0.88);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.photo-modal img {
+    max-width: min(90vw, 750px);
+    max-height: 75vh;
+    object-fit: contain;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 15px 50px #00000040;
+}
+
+.photo-modal p {
+    color: white;
+    text-align: center;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #d9578a;
+    font-size: 30px;
+    line-height: 1;
+}
+
+/* الرسالة */
+
+.letter-section {
+    padding: 85px 18px;
+    background: #fff7fa;
+}
+
+.letter-card {
+    max-width: 760px;
+    margin: auto;
+    padding: 45px;
+    background: white;
+    border: 1px solid #f9dce7;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px #c77d9a15;
+    text-align: center;
+}
+
+.letter-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.letter-card h2 {
+    color: #d9578a;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.letter-card > p:not(.small-title):not(.letter-signature) {
+    color: #806174;
+    line-height: 2.2;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.letter-card h3 {
+    color: #d9578a;
+    font-size: 25px;
+    margin-top: 25px;
+}
+
+.letter-signature {
+    color: #b17c93;
+    margin-top: 8px;
+}
+
+/* نهاية الصفحة */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #fce5ee;
+    color: #b56d8b;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* الحركات */
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes arrowMove {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+/* الموبايل */
+
+@media (max-width: 600px) {
+    .login-card,
+    .countdown-card {
+        padding: 35px 20px;
+    }
+
+    .countdown {
+        gap: 5px;
+    }
+
+    .time-box {
+        padding: 12px 3px;
+    }
+
+    .time-box span {
+        font-size: 22px;
+    }
+
+    .gallery-stage {
+        height: 370px;
+        perspective: 900px;
+    }
+
+    .photo-mosaic {
+        --tile-width: 25px;
+        --tile-height: 29px;
+        gap: 1px;
+    }
+
+    .photo-tile {
+        border-radius: 3px;
+    }
+
+    .gallery-controls {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .rotate-button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .letter-card {
+        padding: 30px 20px;
+    }
+
+    .letter-card h2 {
+        font-size: 24px;
+    }
+
+    .letter-card > p:not(.small-title):not(.letter-signature) {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد رودي 💗</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- شاشة كلمة المرور -->
+    <section id="login-screen" class="screen login-screen">
+        <div class="login-card">
+            <div class="login-heart">💗</div>
+            <p class="small-title">A SPECIAL SURPRISE</p>
+            <h1>أهلًا يا رورو</h1>
+            <p>فيه مفاجأة صغيرة مستنياكي...</p>
+
+            <!-- تلميح كلمة السر -->
+            <div class="password-hint">
+                <p>🔐 تلميحة صغيرة يا رورو...</p>
+                <p>
+                    كلمة السر مش غريبة عليكي، دي يوم مميز جدًا في حياتك،
+                    اليوم اللي الدنيا نورت فيه بوجودك. ❤️🎂
+                </p>
+                <p>
+                    فكّري في تاريخك المميز وهتعرفي تفتحي المفاجأة! 🥰
+                </p>
+            </div>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="اكتبي كلمة السر"
+                autocomplete="off"
+            >
+
+            <button id="login-btn">افتحي المفاجأة 💕</button>
+            <p id="error-message" class="error-message"></p>
+        </div>
+    </section>
+
+    <!-- شاشة العد التنازلي -->
+    <section id="countdown-screen" class="screen countdown-screen hidden">
+        <div class="countdown-card">
+            <div class="countdown-heart">🎀</div>
+            <p class="small-title">SOMETHING SPECIAL IS COMING</p>
+            <h1>استني يا رورو! 💗</h1>
+            <p>المفاجأة هتبدأ أول ما عيد ميلادك ييجي</p>
+
+            <div class="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>يوم</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>ساعة</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>دقيقة</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>ثانية</small>
+                </div>
+            </div>
+
+            <p class="countdown-note">كل سنة وإنتِ أقرب للفرحة يا رودي 🎂</p>
+        </div>
+    </section>
+
+    <!-- محتوى عيد الميلاد -->
+    <main id="birthday-content" class="hidden">
+
+        <section class="welcome-section">
+            <div class="welcome-decoration decoration-one">💗</div>
+            <div class="welcome-decoration decoration-two">✨</div>
+            <div class="welcome-decoration decoration-three">🎀</div>
+
+            <p class="small-title">TODAY IS ALL ABOUT YOU</p>
+            <h1>HAPPY BIRTHDAY</h1>
+            <h2>RODINA 🎂</h2>
+
+            <p class="welcome-message">
+                كل سنة وإنتِ طيبة يا رورو،
+                يا أجمل هدية ربنا رزقني بيها.
+            </p>
+
+            <div class="scroll-message">
+                <span>لسه المفاجأة مخلصتش يا رودي</span>
+                <span class="down-arrow">↓</span>
+            </div>
+        </section>
+
+        <!-- معرض الذكريات -->
+        <section class="memories-section">
+            <div class="section-heading">
+                <p class="small-title">OUR LITTLE WORLD</p>
+                <h2>حكايتنا في صور 💕</h2>
+                <p>
+                    كل صورة ليها حكاية، وكل حكاية فيها ذكرى غالية.
+                    حرّكي القلب واتفرجي على ذكرياتنا.
+                </p>
+            </div>
+
+            <div class="gallery-stage">
+                <div class="gallery-glow"></div>
+
+                <div class="heart-wheel" id="heart-wheel">
+                    <div class="photo-mosaic" id="photo-mosaic">
+                        <p class="loading-photos">بنجهز ذكرياتنا الجميلة... 💗</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-controls">
+                <button id="rotate-left" class="rotate-button" aria-label="لفي لليسار">❮</button>
+                <span>اسحبي القلب يمين وشمال</span>
+                <button id="rotate-right" class="rotate-button" aria-label="لفي لليمين">❯</button>
+            </div>
+
+            <p class="gallery-hint">✨ اضغطي على أي صورة علشان تشوفيها أكبر ✨</p>
+            <p id="photo-counter" class="photo-counter"></p>
+        </section>
+
+        <!-- تكبير الصورة -->
+        <div id="photo-modal" class="photo-modal hidden">
+            <button id="close-modal" class="close-modal" aria-label="إغلاق">×</button>
+            <img id="modal-image" src="" alt="ذكرى من ذكرياتنا">
+            <p id="modal-caption"></p>
+        </div>
+
+        <!-- رسالة رودينا -->
+        <section class="letter-section">
+            <div class="letter-card">
+                <div class="letter-icon">💌</div>
+                <p class="small-title">A LETTER FROM YOUR BROTHER</p>
+                <h2>رسالة مخصوص لرودينا</h2>
+
+                <p>
+                    يا رورو، يمكن مش دايمًا بعرف أقولك قد إيه إنتِ غالية عندي،
+                    بس الحقيقة إن وجودك في حياتي حاجة جميلة جدًا.
+                    مهما كبرتي، هتفضلي أختي الصغيرة اللي ليها مكانة خاصة في قلبي.
+                </p>
+
+                <p>
+                    بتمنالك سنة جديدة مليانة ضحك ونجاح وراحة بال،
+                    وتحققي فيها كل حاجة نفسك فيها.
+                    ربنا يحفظك من كل شر، ويكتبلك الخير في كل خطوة،
+                    ويفضل قلبك دايمًا مبسوط.
+                </p>
+
+                <p>
+                    خليكي دايمًا على طبيعتك، بضحكتك وروحك الحلوة،
+                    ومتخليش أي حاجة تطفي النور اللي جواكي.
+                </p>
+
+                <h3>بحبك يا رودي ❤️</h3>
+                <p class="letter-signature">من أخوكي اللي بيحبك دايمًا</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Made with all my love 💗</p>
+            <p>HAPPY BIRTHDAY RODINA</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
