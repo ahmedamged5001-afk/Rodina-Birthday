@@ -3,14 +3,14 @@
 // 1) إعدادات الموقع
 // =====================================
 
-// وضع المعاينة مغلق
+// وضع المعاينة: مغلق في النسخة المنشورة
 const PREVIEW_MODE = false;
 
-// كلمة المرور
+// كلمة مرور شاشة الدخول
 const PASSWORD = "28122012";
 
-// موعد الاختبار المؤقت: 29 ديسمبر 2026
-const birthdayDate = new Date("2026-12-29T00:00:00+02:00");
+// موعد عيد الميلاد بتوقيت مصر
+const birthdayDate = new Date("2026-12-28T00:00:00+02:00");
 
 
 // =====================================
@@ -72,6 +72,7 @@ let countdownInterval;
 
 function startCountdown() {
     updateCountdown();
+
     countdownInterval = setInterval(updateCountdown, 1000);
 }
 
@@ -125,7 +126,7 @@ function openBirthday() {
 
 
 // =====================================
-// 6) تحميل الصور
+// 6) تحميل الصور من photos.json
 // =====================================
 
 const photoMosaic = document.getElementById("photo-mosaic");
@@ -186,6 +187,7 @@ function getHeartCells() {
 
     for (let row = 0; row < gridRows; row++) {
         for (let col = 0; col < gridColumns; col++) {
+
             const x = ((col + 0.5) / gridColumns) * 2.4 - 1.2;
             const y = 1.2 - ((row + 0.5) / gridRows) * 2.4;
 
@@ -206,7 +208,9 @@ function createHeartMosaic(photos) {
 
     const cells = getHeartCells();
 
-    for (let i = 0; i < cells.length; i++) {
+    const tilesToCreate = cells.length;
+
+    for (let i = 0; i < tilesToCreate; i++) {
         const photo = photos[i % photos.length];
 
         const tile = document.createElement("button");
