@@ -1,13 +1,12 @@
+
 // =====================================
 // 1) إعدادات الموقع
 // =====================================
 
-// وضع المعاينة: true لمشاهدة الموقع الآن أثناء التطوير.
-// قبل النشر يجب تعطيل المعاينة ومراجعة حماية الموقع.
-const PREVIEW_MODE = true;
+// وضع المعاينة: مغلق في النسخة المنشورة
+const PREVIEW_MODE = false;
 
-// كلمة مرور شاشة الدخول الحالية.
-// تنبيه: وجودها في JavaScript لا يوفر حماية حقيقية.
+// كلمة مرور شاشة الدخول
 const PASSWORD = "28122012";
 
 // موعد عيد الميلاد بتوقيت مصر
@@ -51,7 +50,7 @@ function checkPassword() {
         errorMessage.textContent = "";
         loginScreen.classList.add("hidden");
 
-        if (PREVIEW_MODE || new Date() >= birthdayDate) {
+        if (PREVIEW_MODE || Date.now() >= birthdayDate.getTime()) {
             openBirthday();
         } else {
             countdownScreen.classList.remove("hidden");
@@ -78,8 +77,8 @@ function startCountdown() {
 }
 
 function updateCountdown() {
-    const now = new Date();
-    const difference = birthdayDate.getTime() - now.getTime();
+    const now = Date.now();
+    const difference = birthdayDate.getTime() - now;
 
     if (difference <= 0) {
         clearInterval(countdownInterval);
@@ -109,7 +108,15 @@ function updateCountdown() {
 // 5) فتح المفاجأة
 // =====================================
 
+let birthdayOpened = false;
+
 function openBirthday() {
+    if (birthdayOpened) return;
+
+    birthdayOpened = true;
+
+    clearInterval(countdownInterval);
+
     loginScreen.classList.add("hidden");
     countdownScreen.classList.add("hidden");
     birthdayContent.classList.remove("hidden");
@@ -201,9 +208,7 @@ function createHeartMosaic(photos) {
 
     const cells = getHeartCells();
 
-    // نكرر الصور عند الحاجة حتى يظل شكل القلب متصلًا وممتلئًا.
-    const minimumTiles = cells.length;
-    const tilesToCreate = Math.max(minimumTiles, photos.length);
+    const tilesToCreate = cells.length;
 
     for (let i = 0; i < tilesToCreate; i++) {
         const photo = photos[i % photos.length];
@@ -227,7 +232,7 @@ function createHeartMosaic(photos) {
 
         tile.appendChild(image);
 
-        const cell = cells[i % cells.length];
+        const cell = cells[i];
 
         tile.style.gridRow = cell.row;
         tile.style.gridColumn = cell.col;
@@ -300,7 +305,6 @@ function setupHeartRotation() {
 }
 
 function startDragging(event) {
-    // لا نبدأ السحب عند الضغط على صورة.
     if (event.target.closest(".photo-tile")) {
         return;
     }
@@ -316,7 +320,6 @@ function startDragging(event) {
     velocity = 0;
 
     heartWheel.classList.add("dragging");
-    heartWheel.setPointerCapture?.(event.pointerId);
 }
 
 function dragHeart(event) {
